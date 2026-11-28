@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#176b62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nursery Pro">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>Nursery Pro</title>
+</head>
+<body>
+<header class="topbar">
+  <div><div class="brand">Nursery Pro</div><div class="sub">إدارة الحضانة بسهولة</div></div>
+  <button id="installHelp" class="small ghost">تثبيت على الآيفون</button>
+</header>
+<main>
+<section id="dashboard" class="page active">
+  <div class="welcome"><div><h1>لوحة التحكم</h1><p>ملخص سريع لأعمال الحضانة</p></div><div class="date" id="today"></div></div>
+  <div class="stats">
+    <article><span>الأطفال</span><strong id="statChildren">0</strong></article>
+    <article><span>حضور اليوم</span><strong id="statAttendance">0</strong></article>
+    <article><span>إيرادات مسجلة</span><strong id="statIncome">0</strong></article>
+    <article><span>مصروفات مسجلة</span><strong id="statExpense">0</strong></article>
+  </div>
+  <div class="panel"><h2>الوصول السريع</h2><div class="quick">
+    <button data-go="children">إضافة طفل</button><button data-go="attendance">تسجيل الحضور</button><button data-go="finance">تسجيل حركة مالية</button><button data-go="assessment">تقييم سلوكي</button>
+  </div></div>
+  <p class="notice">بيانات هذا الإصدار تُحفظ محليًا على هذا الجهاز فقط. أنشئ نسخة احتياطية بانتظام من قسم الإعدادات.</p>
+</section>
+
+<section id="children" class="page">
+  <div class="pagehead"><div><h1>الأطفال</h1><p>إضافة ومتابعة بيانات الأطفال</p></div><button id="newChild">＋ طفل جديد</button></div>
+  <input id="childSearch" class="search" placeholder="ابحث باسم الطفل أو ولي الأمر">
+  <div id="childrenList" class="records"></div>
+  <form id="childForm" class="panel form hidden">
+    <h2 id="childFormTitle">بيانات طفل جديد</h2>
+    <input type="hidden" id="childId">
+    <label>اسم الطفل<input id="childName" required maxlength="80"></label>
+    <label>اسم ولي الأمر<input id="guardian" maxlength="80"></label>
+    <label>رقم الهاتف<input id="phone" type="tel" inputmode="tel"></label>
+    <label>الفصل / المجموعة<input id="className" maxlength="50"></label>
+    <label>المصروف الشهري (جنيه)<input id="monthlyFee" type="number" min="0" step="0.01" value="0"></label>
+    <label>ملاحظات<textarea id="childNotes" rows="3"></textarea></label>
+    <label>صورة الطفل (اختياري)<input id="childPhoto" type="file" accept="image/*"></label>
+    <div class="actions"><button type="submit">حفظ البيانات</button><button type="button" class="secondary" id="cancelChild">إلغاء</button></div>
+  </form>
+</section>
+
+<section id="attendance" class="page">
+  <div class="pagehead"><div><h1>الحضور والانصراف</h1><p>سجل حضور الأطفال حسب التاريخ</p></div></div>
+  <label class="inline-label">التاريخ <input type="date" id="attendanceDate"></label>
+  <div id="attendanceList" class="records"></div>
+  <button id="saveAttendance" class="wide">حفظ سجل اليوم</button>
+  <div class="panel"><h2>ملخص التاريخ المحدد</h2><p id="attendanceSummary">اختر التاريخ لعرض الملخص.</p></div>
+</section>
+
+<section id="finance" class="page">
+  <div class="pagehead"><div><h1>الحسابات</h1><p>الإيرادات والمصروفات</p></div></div>
+  <form id="financeForm" class="panel form">
+    <h2>إضافة حركة مالية</h2>
+    <label>نوع الحركة<select id="financeType"><option value="income">إيراد</option><option value="expense">مصروف</option></select></label>
+    <label>البيان<input id="financeTitle" required maxlength="100" placeholder="مثال: مصروفات أدوات"></label>
+    <label>المبلغ بالجنيه<input id="financeAmount" type="number" min="0.01" step="0.01" required></label>
+    <label>التاريخ<input id="financeDate" type="date" required></label>
+    <label>ملاحظات<textarea id="financeNotes" rows="2"></textarea></label>
+    <button type="submit">حفظ الحركة</button>
+  </form>
+  <div class="stats two"><article><span>إجمالي الإيرادات</span><strong id="totalIncome">0</strong></article><article><span>إجمالي المصروفات</span><strong id="totalExpense">0</strong></article></div>
+  <div class="panel"><h2>صافي الحركة</h2><strong class="balance" id="netBalance">0 جنيه</strong></div>
+  <div id="financeList" class="records"></div>
+</section>
+
+<section id="assessment" class="page">
+  <div class="pagehead"><div><h1>التقييم السلوكي التربوي</h1><p>مؤشرات تساعد المعلمة وولي الأمر على فهم احتياجات الطفل</p></div></div>
+  <div class="notice">هذا نموذج ملاحظة تربوية أولي، وليس اختبارًا نفسيًا مقننًا أو تشخيصًا طبيًا. يُفضّل ملاحظة الطفل في أكثر من موقف وعدم تثبيت وصف دائم لشخصيته.</div>
+  <label>اختر الطفل<select id="assessChild"></select></label>
+  <form id="assessmentForm" class="panel form">
+    <div id="questions"></div>
+    <label>ملاحظات المعلمة<textarea id="assessmentNotes" rows="3"></textarea></label>
+    <button type="submit">تحليل المؤشرات وإعداد برنامج منزلي</button>
+  </form>
+  <div id="assessmentResult" class="panel hidden"></div>
+  <div id="assessmentHistory" class="records"></div>
+</section>
+
+<section id="settings" class="page">
+  <div class="pagehead"><div><h1>الإعدادات والنسخ الاحتياطي</h1><p>حماية بياناتك ونقلها عند الحاجة</p></div></div>
+  <div class="panel"><h2>نسخة احتياطية</h2><p>صدّر ملفًا يحتوي على بيانات الأطفال والسجلات المالية والحضور والتقييمات. احتفظ به في مكان آمن.</p><button id="backupBtn">تنزيل نسخة احتياطية</button></div>
+  <div class="panel"><h2>استعادة نسخة</h2><p class="warning">الاستعادة تستبدل البيانات الحالية. صدّر نسخة احتياطية أولًا.</p><input type="file" id="restoreFile" accept="application/json"><button id="restoreBtn" class="secondary">استعادة البيانات</button></div>
+  <div class="panel"><h2>خصوصية البيانات</h2><p>لا يتم إرسال بيانات الأطفال إلى خادم من خلال هذا الإصدار؛ تُحفظ محليًا في متصفح هذا الجهاز. لا تشارك الهاتف أو ملفات النسخ الاحتياطية مع غير المصرح لهم. حذف التطبيق أو بيانات Safari قد يؤدي إلى فقد البيانات غير المنسوخة.</p></div>
+  <div class="panel"><h2>عن التطبيق</h2><p>Nursery Pro – إصدار ويب تقدمي أولي للآيفون. يلزم نشر الملفات على رابط HTTPS حتى يمكن إضافته إلى الشاشة الرئيسية والعمل دون اتصال.</p><button id="clearAll" class="danger">مسح جميع البيانات المحلية</button></div>
+</section>
+</main>
+<nav class="bottomnav">
+<button class="selected" data-go="dashboard">الرئيسية</button><button data-go="children">الأطفال</button><button data-go="attendance">الحضور</button><button data-go="finance">الحسابات</button><button data-go="assessment">التقييم</button><button data-go="settings">الإعدادات</button>
+</nav>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
